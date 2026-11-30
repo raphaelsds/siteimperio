@@ -2,8 +2,56 @@ document.getElementById('ano').textContent = new Date().getFullYear();
 
 const contactForm = document.getElementById('contact-form');
 
+// Máscara de telefone: (51) 99999-0000 (celular) ou (51) 3222-0000 (fixo)
+const formatPhone = (digits) => {
+  const d = digits.slice(0, 11);
+  if (!d) return '';
+  if (d.length <= 2) return `(${d}`;
+  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+};
+
+const isValidPhone = (value) => {
+  const d = value.replace(/\D/g, '');
+  if (d.length === 11) return d[2] === '9'; // celular: DDD + 9 dígitos
+  return d.length === 10; // fixo: DDD + 8 dígitos
+};
+
+const phoneInput = contactForm.elements.telefone;
+const phoneMessage = 'Informe o WhatsApp com DDD, ex.: (51) 99999-0000.';
+
+const checkPhone = () => {
+  const invalid = phoneInput.value !== '' && !isValidPhone(phoneInput.value);
+  phoneInput.setCustomValidity(invalid ? phoneMessage : '');
+};
+
+phoneInput.addEventListener('input', () => {
+  const caret = phoneInput.selectionStart ?? phoneInput.value.length;
+  const digitsBeforeCaret = phoneInput.value.slice(0, caret).replace(/\D/g, '').length;
+  const formatted = formatPhone(phoneInput.value.replace(/\D/g, ''));
+  phoneInput.value = formatted;
+
+  // mantém o cursor no lugar certo ao editar no meio do número
+  let pos = 0;
+  let seen = 0;
+  while (pos < formatted.length && seen < digitsBeforeCaret) {
+    if (/\d/.test(formatted[pos])) seen += 1;
+    pos += 1;
+  }
+  if (document.activeElement === phoneInput) phoneInput.setSelectionRange(pos, pos);
+  checkPhone();
+});
+
 contactForm.addEventListener('submit', (event) => {
   event.preventDefault();
+
+  checkPhone();
+  if (!isValidPhone(phoneInput.value)) {
+    phoneInput.setCustomValidity(phoneMessage);
+    phoneInput.reportValidity();
+    return;
+  }
 
   const formData = new FormData(contactForm);
   const nome = formData.get('nome');

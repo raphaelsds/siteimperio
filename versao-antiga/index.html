@@ -284,7 +284,7 @@
 
         <form class="contact-form" id="contact-form">
           <input type="text" name="nome" placeholder="Seu nome" required />
-          <input type="tel" name="telefone" placeholder="Seu WhatsApp" required />
+          <input type="tel" name="telefone" placeholder="Seu WhatsApp: (51) 99999-0000" autocomplete="tel" inputmode="numeric" maxlength="15" required />
           <textarea name="servico" placeholder="Descreva o serviço desejado" rows="5" required></textarea>
           <button type="submit">Enviar mensagem</button>
         </form>
@@ -295,7 +295,13 @@
   <footer class="footer">
     <div class="container footer-wrap">
       <p>© <span id="ano"></span> Império MD Beauty Lounge</p>
-      <p>Desenvolvido por: Raphael Souza | E-mail: raphaelsds@gmail.com</p>
+      <div class="footer-dev">
+        <a class="swgi-credit" href="https://swgi.com.br" target="_blank" rel="noopener" title="SWGI Tecnologia — Sistema Web de Gestão Inteligente">
+          <span>Desenvolvido por</span>
+          <img src="img/swgi-marca.png" alt="SWGI Tecnologia" width="80" height="36" loading="lazy" />
+        </a>
+        <p>E-mail: <a href="mailto:suporte.swgi@gmail.com">suporte.swgi@gmail.com</a></p>
+      </div>
       <div class="socials">
         <a href="https://www.instagram.com/imperio_mdbeautylounge/" target="_blank" rel="noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
         <a href="https://wa.me/5551991817667" target="_blank" rel="noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>

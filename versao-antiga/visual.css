@@ -800,6 +800,35 @@ h2 {
   color: var(--muted);
 }
 
+.footer-dev {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.footer-dev p {
+  margin: 0;
+}
+
+.swgi-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.swgi-credit img {
+  width: 80px;
+  height: auto;
+}
+
+.footer-dev a[href^="mailto"] {
+  color: inherit;
+  font-weight: 600;
+}
+
 .socials {
   display: flex;
   gap: 14px;
@@ -1027,6 +1056,11 @@ h2 {
     flex-direction: column;
     justify-content: center;
     padding: 20px 0;
+  }
+
+  .footer-dev {
+    flex-direction: column;
+    gap: 6px;
   }
 }
 
