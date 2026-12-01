@@ -137,6 +137,25 @@
     });
   });
 
+  /* ---------- Promoção da semana: a foto vem de promocao.json (trocada pelo painel) ---------- */
+  const promoBtn = document.querySelector('.promo-image');
+  const promoImg = promoBtn && promoBtn.querySelector('img');
+  if (promoImg && window.fetch) {
+    fetch(`promocao.json?t=${Date.now()}`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((p) => {
+        if (!p || typeof p.imagem !== 'string' || !/^img\/[\w\-/]+\.(jpe?g|png|webp)$/i.test(p.imagem)) return;
+        if (p.imagem === promoImg.getAttribute('src')) return;
+        if (p.largura > 0 && p.altura > 0) {
+          promoImg.width = p.largura;
+          promoImg.height = p.altura;
+        }
+        promoImg.src = p.imagem;
+        promoBtn.dataset.lightbox = p.imagem;
+      })
+      .catch(() => {});
+  }
+
   lbClose.addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
   window.addEventListener('keydown', (e) => {

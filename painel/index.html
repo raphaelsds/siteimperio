@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#fbeced" />
+  <title>Painel · Promoção da semana · Império MD</title>
+  <link rel="icon" type="image/png" href="../img/favicon.png" />
+  <link rel="apple-touch-icon" href="../img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --ink: #f9e4e5;
+      --strong: #3a1a21;
+      --text: #4a2a30;
+      --muted: #6b4a50;
+      --rose-1: #d07a86;
+      --rose-2: #b25866;
+      --rose-3: #9c4757;
+      --line: rgba(147, 64, 79, 0.18);
+      --ok: #2e7d4f;
+      --erro: #a3283a;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(60% 40% at 80% 0%, rgba(255, 255, 255, 0.75), transparent 70%),
+        linear-gradient(160deg, #fbeced 0%, #f6dadd 55%, #f1cbcf 100%);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 22px 16px 40px; }
+    header { text-align: center; margin-bottom: 18px; }
+    header img { width: 96px; height: auto; }
+    h1 {
+      margin: 6px 0 4px;
+      font-family: 'Cinzel', 'Times New Roman', serif;
+      font-size: 1.45rem;
+      color: var(--strong);
+      letter-spacing: 0.04em;
+    }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 24px 48px -28px rgba(120, 40, 55, 0.35);
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-3);
+    }
+    .foto {
+      display: grid;
+      place-items: center;
+      min-height: 160px;
+      border-radius: 14px;
+      background: #1f181b;
+      overflow: hidden;
+    }
+    .foto img { display: block; max-width: 100%; max-height: 48vh; width: auto; height: auto; }
+    .foto .vazio { color: #f4d6d8; font-size: 0.9rem; padding: 24px; text-align: center; }
+    .info { margin: 10px 0 0; font-size: 0.85rem; color: var(--muted); text-align: center; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      margin-top: 14px;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 999px;
+      font: 700 0.95rem 'Montserrat', sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, var(--rose-1), var(--rose-2) 50%, var(--rose-1));
+      box-shadow: 0 14px 28px -14px rgba(156, 71, 87, 0.8);
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
+    .btn-claro {
+      color: var(--rose-3);
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+    .escolher input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    label.btn:focus-within { outline: 3px solid rgba(178, 88, 102, 0.45); outline-offset: 3px; }
+    .campo { display: block; margin-top: 6px; }
+    .campo span { display: block; font-size: 0.85rem; font-weight: 600; color: var(--strong); margin-bottom: 6px; }
+    .campo input {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font: 500 0.95rem 'Montserrat', sans-serif;
+      color: var(--strong);
+      background: #fff;
+    }
+    .campo input:focus { outline: 3px solid rgba(178, 88, 102, 0.35); border-color: var(--rose-2); }
+    .ajuda { font-size: 0.88rem; color: var(--muted); margin: 0 0 6px; }
+    .status {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .status.mostrar { display: flex; gap: 10px; align-items: flex-start; }
+    .status i { margin-top: 3px; }
+    .status.andamento { background: #fff4f0; color: var(--rose-3); border: 1px solid var(--line); }
+    .status.ok { background: #eaf6ee; color: var(--ok); border: 1px solid rgba(46, 125, 79, 0.25); }
+    .status.erro { background: #fdecee; color: var(--erro); border: 1px solid rgba(163, 40, 58, 0.25); }
+    .status a { color: inherit; font-weight: 700; }
+    [hidden] { display: none !important; }
+    footer { margin-top: 26px; text-align: center; font-size: 0.8rem; color: var(--muted); }
+    footer button {
+      border: 0;
+      background: none;
+      color: var(--rose-3);
+      font: 600 0.8rem 'Montserrat', sans-serif;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .swgi { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; color: inherit; text-decoration: none; }
+    .swgi img { width: 64px; height: auto; }
+    footer a[href^="mailto"] { color: var(--rose-3); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="../img/logo-rose-escuro.png" alt="Império MD Beauty Lounge" width="300" height="300" />
+      <h1>Promoção da semana</h1>
+      <p>Troque a foto da promoção que aparece no site.</p>
+    </header>
+
+    <!-- Configuração: só na primeira vez em cada aparelho -->
+    <section class="card" id="tela-chave" hidden>
+      <h2><i class="fa-solid fa-key" aria-hidden="true"></i> Configurar acesso</h2>
+      <p class="ajuda">Cole aqui a chave de acesso. Isso só precisa ser feito uma vez neste celular.</p>
+      <form id="form-chave">
+        <label class="campo">
+          <span>Chave de acesso</span>
+          <input type="password" id="chave" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_..." required />
+        </label>
+        <button class="btn" type="submit" id="salvar-chave"><i class="fa-solid fa-check" aria-hidden="true"></i> Salvar</button>
+      </form>
+      <div class="status" id="status-chave" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Troca da foto -->
+    <section id="tela-promo" hidden>
+      <div class="card">
+        <h2 id="titulo-foto">Foto que está no site</h2>
+        <div class="foto" id="foto">
+          <span class="vazio">Carregando…</span>
+        </div>
+        <p class="info" id="info-foto"></p>
+
+        <label class="btn escolher" id="btn-escolher">
+          <i class="fa-solid fa-camera" aria-hidden="true"></i> <span id="txt-escolher">Escolher nova foto</span>
+          <input type="file" id="arquivo" accept="image/*" />
+        </label>
+
+        <div id="acoes" hidden>
+          <button class="btn" type="button" id="publicar"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Publicar no site</button>
+          <button class="btn btn-claro" type="button" id="cancelar">Cancelar</button>
+        </div>
+
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div id="rodape-sair" hidden>
+        <button type="button" id="trocar-chave">Trocar a chave de acesso deste celular</button>
+      </div>
+      <a class="swgi" href="https://swgi.com.br" target="_blank" rel="noopener" title="SWGI Tecnologia — Sistema Web de Gestão Inteligente">
+        <span>Desenvolvido por</span>
+        <img src="../img/swgi-marca.png" alt="SWGI Tecnologia" width="64" height="29" />
+      </a>
+      <p>Dúvidas: <a href="mailto:suporte.swgi@gmail.com">suporte.swgi@gmail.com</a></p>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const DONO = 'raphaelsds';
+    const REPO = 'siteimperio';
+    const RAMO = 'main';
+    const ARQ_JSON = 'promocao.json';
+    const PASTA = 'img/promocao';
+    const CHAVE_LS = 'imperio-md-painel-chave';
+    const MAX_L = 1200;   // largura máxima da foto no site
+    const MAX_A = 2000;   // altura máxima
+    const QUALIDADE = 0.86;
+    const SUPORTE = 'suporte.swgi@gmail.com';
+
+    const $ = (id) => document.getElementById(id);
+    const telaChave = $('tela-chave');
+    const telaPromo = $('tela-promo');
+    const foto = $('foto');
+    const infoFoto = $('info-foto');
+    const tituloFoto = $('titulo-foto');
+    const arquivo = $('arquivo');
+    const acoes = $('acoes');
+    const btnPublicar = $('publicar');
+    const btnEscolher = $('btn-escolher');
+    const txtEscolher = $('txt-escolher');
+
+    let chave = localStorage.getItem(CHAVE_LS) || '';
+    let atual = null;      // conteúdo de promocao.json que está no site
+    let nova = null;       // { base64, largura, altura, url }
+
+    const icones = { andamento: 'fa-spinner fa-spin', ok: 'fa-circle-check', erro: 'fa-triangle-exclamation' };
+    const mostrarStatus = (el, tipo, html) => {
+      el.className = `status mostrar ${tipo}`;
+      el.innerHTML = `<i class="fa-solid ${icones[tipo]}" aria-hidden="true"></i><span>${html}</span>`;
+      el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+    const esconderStatus = (el) => { el.className = 'status'; el.innerHTML = ''; };
+
+    const mostrarFoto = (src, alt) => {
+      foto.innerHTML = '';
+      const img = new Image();
+      img.alt = alt;
+      img.onerror = () => { foto.innerHTML = '<span class="vazio">Não foi possível mostrar a foto.</span>'; };
+      img.src = src;
+      foto.appendChild(img);
+    };
+
+    const dataBonita = (iso) => {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
+        ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    };
+
+    /* ---------- GitHub ---------- */
+    class ErroApi extends Error {
+      constructor(status, msg) { super(msg); this.status = status; }
+    }
+
+    const api = async (caminho, opcoes = {}) => {
+      let res;
+      try {
+        res = await fetch(`https://api.github.com/repos/${DONO}/${REPO}/${caminho}`, {
+          method: opcoes.method || 'GET',
+          headers: {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${chave}`,
+            'X-GitHub-Api-Version': '2022-11-28',
+            ...(opcoes.body ? { 'Content-Type': 'application/json' } : {}),
+          },
+          body: opcoes.body ? JSON.stringify(opcoes.body) : undefined,
+          cache: 'no-store',
+        });
+      } catch {
+        throw new ErroApi(0, 'sem internet');
+      }
+      const dados = await res.json().catch(() => ({}));
+      if (!res.ok) throw new ErroApi(res.status, dados.message || res.statusText);
+      return dados;
+    };
+
+    const base64ParaTexto = (b64) => {
+      const bin = atob(b64.replace(/\s/g, ''));
+      return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+    };
+
+    const mensagemErro = (e) => {
+      if (e.status === 0) return 'Sem conexão com a internet. Confira o Wi-Fi ou os dados móveis e tente de novo.';
+      if (e.status === 401) return `A chave de acesso não funciona mais (pode ter vencido). Fale com o suporte: <a href="mailto:${SUPORTE}">${SUPORTE}</a>.`;
+      if (e.status === 403 || e.status === 404) return `Esta chave não tem permissão para alterar o site. Fale com o suporte: <a href="mailto:${SUPORTE}">${SUPORTE}</a>.`;
+      return `Não deu certo desta vez (${e.status || 'erro'}). Espere alguns segundos e tente de novo.`;
+    };
+
+    // Lê o promocao.json direto do GitHub (sempre a versão mais nova)
+    const lerJsonGitHub = async () => {
+      const r = await api(`contents/${ARQ_JSON}?ref=${RAMO}`);
+      return JSON.parse(base64ParaTexto(r.content));
+    };
+
+    // Envia a foto nova, atualiza promocao.json e apaga a foto anterior, tudo em um único envio
+    const publicar = async () => {
+      const agora = new Date();
+      const p2 = (n) => String(n).padStart(2, '0');
+      const carimbo = `${agora.getFullYear()}${p2(agora.getMonth() + 1)}${p2(agora.getDate())}-${p2(agora.getHours())}${p2(agora.getMinutes())}${p2(agora.getSeconds())}`;
+      const caminhoNovo = `${PASTA}/promo-${carimbo}.jpg`;
+      const json = {
+        imagem: caminhoNovo,
+        largura: nova.largura,
+        altura: nova.altura,
+        atualizado: agora.toISOString(),
+      };
+
+      const blob = await api('git/blobs', { method: 'POST', body: { content: nova.base64, encoding: 'base64' } });
+
+      for (let tentativa = 1; ; tentativa++) {
+        const ref = await api(`git/ref/heads/${RAMO}`);
+        const commitAtual = await api(`git/commits/${ref.object.sha}`);
+        const anterior = await lerJsonGitHub().catch(() => null);
+
+        const itens = [
+          { path: caminhoNovo, mode: '100644', type: 'blob', sha: blob.sha },
+          { path: ARQ_JSON, mode: '100644', type: 'blob', content: JSON.stringify(json, null, 2) + '\n' },
+        ];
+        // apaga a foto da semana anterior (só as enviadas pelo painel)
+        if (anterior && typeof anterior.imagem === 'string' && anterior.imagem.startsWith(`${PASTA}/`) && anterior.imagem !== caminhoNovo) {
+          itens.push({ path: anterior.imagem, mode: '100644', type: 'blob', sha: null });
+        }
+
+        const arvore = await api('git/trees', { method: 'POST', body: { base_tree: commitAtual.tree.sha, tree: itens } })
+          .catch(async (e) => {
+            // se a foto anterior já não existe, envia sem apagar
+            if (itens.length > 2 && e.status === 422) {
+              return api('git/trees', { method: 'POST', body: { base_tree: commitAtual.tree.sha, tree: itens.slice(0, 2) } });
+            }
+            throw e;
+          });
+        const commit = await api('git/commits', {
+          method: 'POST',
+          body: { message: 'Troca a foto da promoção da semana (painel)', tree: arvore.sha, parents: [ref.object.sha] },
+        });
+        try {
+          await api(`git/refs/heads/${RAMO}`, { method: 'PATCH', body: { sha: commit.sha } });
+          return json;
+        } catch (e) {
+          // alguém mexeu no site ao mesmo tempo: tenta de novo uma vez
+          if (tentativa < 2 && (e.status === 409 || e.status === 422)) continue;
+          throw e;
+        }
+      }
+    };
+
+    /* ---------- Foto: ajusta o tamanho antes de enviar ---------- */
+    const prepararFoto = (file) => new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const escala = Math.min(1, MAX_L / img.naturalWidth, MAX_A / img.naturalHeight);
+        const largura = Math.round(img.naturalWidth * escala);
+        const altura = Math.round(img.naturalHeight * escala);
+        const canvas = document.createElement('canvas');
+        canvas.width = largura;
+        canvas.height = altura;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, largura, altura);
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, largura, altura);
+        const dataUrl = canvas.toDataURL('image/jpeg', QUALIDADE);
+        URL.revokeObjectURL(url);
+        resolve({ base64: dataUrl.split(',')[1], largura, altura, url: dataUrl });
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('formato')); };
+      img.src = url;
+    });
+
+    /* ---------- Telas ---------- */
+    const carregarAtual = async () => {
+      tituloFoto.textContent = 'Foto que está no site';
+      try {
+        const r = await fetch(`../${ARQ_JSON}?t=${Date.now()}`, { cache: 'no-store' });
+        atual = await r.json();
+        mostrarFoto(`../${atual.imagem}`, 'Foto da promoção que está no site');
+        const quando = dataBonita(atual.atualizado);
+        infoFoto.textContent = quando ? `Trocada em ${quando}.` : '';
+      } catch {
+        foto.innerHTML = '<span class="vazio">Não foi possível carregar a foto atual.</span>';
+      }
+    };
+
+    const abrirPromo = () => {
+      telaChave.hidden = true;
+      telaPromo.hidden = false;
+      $('rodape-sair').hidden = false;
+      carregarAtual();
+    };
+
+    const abrirChave = () => {
+      telaPromo.hidden = true;
+      telaChave.hidden = false;
+      $('rodape-sair').hidden = true;
+      $('chave').value = '';
+    };
+
+    $('form-chave').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const status = $('status-chave');
+      const valor = $('chave').value.trim();
+      if (!valor) return;
+      const botao = $('salvar-chave');
+      botao.disabled = true;
+      chave = valor;
+      mostrarStatus(status, 'andamento', 'Conferindo a chave…');
+      try {
+        await lerJsonGitHub();
+        localStorage.setItem(CHAVE_LS, chave);
+        esconderStatus(status);
+        abrirPromo();
+      } catch (e) {
+        chave = '';
+        mostrarStatus(status, 'erro', e.status === 401 || e.status === 403 || e.status === 404
+          ? 'Essa chave não funcionou. Confira se copiou ela inteira.'
+          : mensagemErro(e));
+      } finally {
+        botao.disabled = false;
+      }
+    });
+
+    $('trocar-chave').addEventListener('click', () => {
+      if (!confirm('Tirar a chave de acesso deste celular? Vai ser preciso colar a chave de novo para trocar a foto.')) return;
+      localStorage.removeItem(CHAVE_LS);
+      chave = '';
+      abrirChave();
+    });
+
+    const voltarAoInicio = () => {
+      nova = null;
+      arquivo.value = '';
+      acoes.hidden = true;
+      btnEscolher.hidden = false;
+      txtEscolher.textContent = 'Escolher nova foto';
+    };
+
+    arquivo.addEventListener('change', async () => {
+      const file = arquivo.files && arquivo.files[0];
+      const status = $('status');
+      if (!file) return;
+      if (file.type && !file.type.startsWith('image/')) {
+        mostrarStatus(status, 'erro', 'Esse arquivo não é uma foto. Escolha uma imagem (JPG ou PNG).');
+        return;
+      }
+      mostrarStatus(status, 'andamento', 'Preparando a foto…');
+      try {
+        nova = await prepararFoto(file);
+        esconderStatus(status);
+        tituloFoto.textContent = 'Nova foto (ainda não publicada)';
+        mostrarFoto(nova.url, 'Nova foto da promoção');
+        infoFoto.textContent = 'Confira se é essa mesma. Depois toque em “Publicar no site”.';
+        btnEscolher.hidden = true;
+        acoes.hidden = false;
+        acoes.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      } catch {
+        voltarAoInicio();
+        mostrarStatus(status, 'erro', 'Não foi possível abrir essa foto. Tente outra, de preferência em JPG ou PNG.');
+      }
+    });
+
+    $('cancelar').addEventListener('click', () => {
+      voltarAoInicio();
+      esconderStatus($('status'));
+      carregarAtual();
+    });
+
+    // Depois de publicar, espera o site atualizar (o GitHub leva 1 a 2 minutos)
+    const esperarNoAr = async (caminho) => {
+      const status = $('status');
+      const limite = Date.now() + 5 * 60 * 1000;
+      while (Date.now() < limite) {
+        await new Promise((r) => setTimeout(r, 8000));
+        try {
+          const r = await fetch(`../${ARQ_JSON}?t=${Date.now()}`, { cache: 'no-store' });
+          const j = await r.json();
+          if (j.imagem === caminho) {
+            atual = j;
+            mostrarStatus(status, 'ok', 'Pronto! A nova foto já está no site. <a href="../#promocoes" target="_blank" rel="noopener">Ver no site</a>');
+            tituloFoto.textContent = 'Foto que está no site';
+            infoFoto.textContent = `Trocada em ${dataBonita(j.atualizado)}.`;
+            return;
+          }
+        } catch { /* tenta de novo */ }
+      }
+      mostrarStatus(status, 'ok', 'A foto foi enviada. O site está demorando um pouco mais para atualizar, mas ela vai aparecer em alguns minutos. <a href="../#promocoes" target="_blank" rel="noopener">Ver no site</a>');
+    };
+
+    btnPublicar.addEventListener('click', async () => {
+      if (!nova) return;
+      const status = $('status');
+      btnPublicar.disabled = true;
+      $('cancelar').disabled = true;
+      mostrarStatus(status, 'andamento', 'Enviando a foto… não feche esta página.');
+      try {
+        const json = await publicar();
+        acoes.hidden = true;
+        btnEscolher.hidden = false;
+        txtEscolher.textContent = 'Escolher outra foto';
+        arquivo.value = '';
+        mostrarStatus(status, 'andamento', 'Foto enviada! Agora o site está atualizando, isso leva 1 ou 2 minutos…');
+        nova = null;
+        esperarNoAr(json.imagem);
+      } catch (e) {
+        if (e.status === 401) {
+          // chave vencida ou apagada: volta para a tela de colar a chave
+          localStorage.removeItem(CHAVE_LS);
+          chave = '';
+          voltarAoInicio();
+          esconderStatus(status);
+          abrirChave();
+          mostrarStatus($('status-chave'), 'erro', mensagemErro(e));
+        } else {
+          mostrarStatus(status, 'erro', mensagemErro(e));
+        }
+      } finally {
+        btnPublicar.disabled = false;
+        $('cancelar').disabled = false;
+      }
+    });
+
+    if (chave) abrirPromo();
+    else abrirChave();
+  })();
+  </script>
+</body>
+</html>
