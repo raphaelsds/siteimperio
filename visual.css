@@ -1,7 +1,8 @@
 /* =========================================================
-   Império MD Beauty Lounge — rosa clarinho, ouro rosé & preto
+   Império MD Beauty Lounge — rosa clarinho, ouro rosé & rosé
    (tons da foto oficial, suavizados: fundo blush, texto vinho,
-   detalhes em ouro rosé e blocos pretos como a roupa)
+   detalhes em ouro rosé; barras e botões no rosé da foto e
+   blocos grandes em rosé fechado)
    ========================================================= */
 :root {
   /* rosa clarinho (blush) */
@@ -10,9 +11,18 @@
   --rose: #ecbfc3;
   --panel: rgba(255, 255, 255, 0.6);
 
-  /* preto da roupa */
+  /* preto da roupa (molduras de celular, tela de ampliar foto) */
   --noir: #141012;
   --noir-2: #1f181b;
+
+  /* rosé da foto (#c96370 / #bd5b67): barras e botões, com letra branca */
+  --rose-1: #d07a86;
+  --rose-2: #b25866;
+  --rose-3: #9c4757;
+  --rose-bar: linear-gradient(90deg, var(--rose-2), #c56a78 50%, var(--rose-2));
+  /* rosé fechado: blocos grandes (pacotes, promoção, formulário, rodapé) */
+  --rose-deep-1: #a85463;
+  --rose-deep-2: #84384a;
 
   --line: rgba(147, 64, 79, 0.16);
   --line-strong: rgba(147, 64, 79, 0.36);
@@ -27,9 +37,9 @@
   --gold-grad-soft: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(234, 177, 155, 0.18));
   /* texto em ouro rosé: no fundo claro precisa ser mais fechado para dar leitura */
   --gold-text-grad: linear-gradient(135deg, #a5615a 0%, #7d3f3a 40%, #a15e55 70%, #874840 100%);
-  /* botão principal: preto com letra ouro rosé (no fundo claro) */
-  --btn-grad: linear-gradient(135deg, #3a262c 0%, #141012 50%, #3a262c 100%);
-  --btn-ink: #fde4d2;
+  /* botão principal: rosé com letra branca (no fundo claro) */
+  --btn-grad: linear-gradient(135deg, var(--rose-1) 0%, var(--rose-2) 50%, var(--rose-1) 100%);
+  --btn-ink: #ffffff;
 
   --strong: #3a1a21;   /* títulos */
   --text: #4a2a30;
@@ -53,7 +63,7 @@
   --header-h: 78px;
 }
 
-/* Blocos pretos (como a roupa da foto): dentro deles o texto volta a ser claro
+/* Blocos escuros (rosé e rosé fechado): dentro deles o texto volta a ser claro
    e os detalhes voltam ao ouro rosé claro. */
 .announce,
 .marquee,
@@ -246,13 +256,13 @@ h2 em {
   background-size: 180% 180%;
   background-position: 0% 50%;
   color: var(--btn-ink);
-  box-shadow: 0 12px 30px -10px rgba(234, 177, 155, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: 0 12px 30px -10px rgba(178, 88, 102, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .btn-gold:hover {
   background-position: 100% 50%;
   transform: translateY(-2px);
-  box-shadow: 0 18px 40px -12px rgba(234, 177, 155, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: 0 18px 40px -12px rgba(178, 88, 102, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .btn-outline {
@@ -271,7 +281,10 @@ h2 em {
 .announce {
   position: relative;
   z-index: 29;
-  background: linear-gradient(90deg, var(--noir), #2a1d21 50%, var(--noir));
+  --gold-1: #ffffff;
+  --gold-2: #ffe9e4;
+  --line: rgba(255, 255, 255, 0.22);
+  background: var(--rose-bar);
   border-bottom: 1px solid var(--line);
   font-size: 0.78rem;
   color: var(--text);
@@ -590,10 +603,10 @@ h2 em {
   gap: 12px;
   padding: 12px 20px 12px 12px;
   border-radius: 999px;
-  background: rgba(20, 16, 18, 0.8);
+  background: rgba(156, 71, 87, 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   box-shadow: var(--shadow);
   animation: float 5s ease-in-out infinite;
   transition: border-color 0.3s ease;
@@ -665,8 +678,11 @@ h2 em {
 /* ---------- Faixa rolante ---------- */
 .marquee {
   overflow: hidden;
+  --gold-1: #ffffff;
+  --gold-2: #ffe9e4;
+  --line: rgba(255, 255, 255, 0.22);
   border-block: 1px solid var(--line);
-  background: linear-gradient(90deg, var(--noir), #2a1d21 50%, var(--noir));
+  background: var(--rose-bar);
   padding: 18px 0;
 }
 
@@ -752,7 +768,7 @@ h2 em {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 40%, #2a1d21, var(--noir) 75%);
+  background: radial-gradient(circle at 50% 40%, var(--rose-1), var(--rose-3) 80%);
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow);
 }
@@ -951,8 +967,8 @@ h2 em {
 
 .svc-cta {
   background:
-    radial-gradient(90% 90% at 0% 100%, rgba(234, 177, 155, 0.28), transparent 65%),
-    linear-gradient(135deg, var(--noir-2), var(--noir));
+    radial-gradient(90% 90% at 0% 100%, rgba(255, 220, 205, 0.25), transparent 65%),
+    linear-gradient(135deg, var(--rose-deep-1), var(--rose-deep-2));
   border-color: var(--line-strong);
 }
 
@@ -1077,8 +1093,8 @@ h2 em {
 
 .pill-before {
   left: 18px;
-  background: rgba(20, 16, 18, 0.82);
-  border: 1px solid var(--gold-2);
+  background: rgba(178, 88, 102, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   color: var(--strong);
 }
 
@@ -1154,7 +1170,7 @@ h2 em {
   position: absolute;
   inset: auto 0 0 0;
   padding: 40px 14px 14px;
-  background: linear-gradient(180deg, transparent, rgba(20, 16, 18, 0.92));
+  background: linear-gradient(180deg, transparent, rgba(156, 71, 87, 0.92));
   font-family: var(--font-display);
   font-size: 0.78rem;
   letter-spacing: 0.16em;
@@ -1287,7 +1303,7 @@ h2 em {
   text-align: center;
   border-radius: var(--radius);
   border: 1px solid var(--line-strong);
-  background: linear-gradient(180deg, var(--noir-2), var(--noir));
+  background: linear-gradient(180deg, var(--rose-deep-1), var(--rose-deep-2));
   transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
@@ -1296,8 +1312,8 @@ h2 em {
 .plan-featured {
   border-color: var(--gold-2);
   background:
-    radial-gradient(90% 60% at 50% 0%, rgba(234, 177, 155, 0.2), transparent 70%),
-    linear-gradient(180deg, #2a1d21, #161113);
+    radial-gradient(90% 60% at 50% 0%, rgba(255, 220, 205, 0.28), transparent 70%),
+    linear-gradient(180deg, #b45f6e, #8c3d4f);
   box-shadow: 0 30px 60px -30px rgba(60, 12, 24, 0.8);
 }
 
@@ -1312,7 +1328,7 @@ h2 em {
   place-items: center;
   border-radius: 50%;
   border: 2px solid var(--gold-2);
-  background: var(--noir);
+  background: var(--rose-deep-2);
   font-family: var(--font-display);
   font-size: 1.6rem;
   font-weight: 700;
@@ -1442,8 +1458,8 @@ h2 em {
   border-radius: calc(var(--radius) + 8px);
   border: 1px solid var(--line-strong);
   background:
-    radial-gradient(60% 80% at 100% 0%, rgba(234, 177, 155, 0.18), transparent 70%),
-    linear-gradient(135deg, var(--noir-2), #0f0c0d);
+    radial-gradient(60% 80% at 100% 0%, rgba(255, 220, 205, 0.22), transparent 70%),
+    linear-gradient(135deg, var(--rose-deep-1), var(--rose-deep-2));
   box-shadow: var(--shadow);
   overflow: hidden;
 }
@@ -1613,8 +1629,8 @@ h2 em {
   border-radius: var(--radius);
   border: 1px solid var(--line-strong);
   background:
-    radial-gradient(80% 60% at 100% 0%, rgba(234, 177, 155, 0.16), transparent 70%),
-    linear-gradient(180deg, var(--noir-2), var(--noir));
+    radial-gradient(80% 60% at 100% 0%, rgba(255, 220, 205, 0.2), transparent 70%),
+    linear-gradient(180deg, var(--rose-deep-1), var(--rose-deep-2));
   box-shadow: var(--shadow);
 }
 
@@ -1653,7 +1669,7 @@ h2 em {
   padding: 15px 18px;
   border-radius: 12px;
   border: 1px solid rgba(246, 207, 182, 0.25);
-  background: rgba(20, 16, 18, 0.7);
+  background: rgba(110, 40, 56, 0.55);
   color: var(--strong);
   font: inherit;
   font-size: 1rem;
@@ -1676,7 +1692,7 @@ h2 em {
 .field select:invalid { color: #b9a3a8; }
 
 .field option,
-.field optgroup { background: var(--noir-2); color: var(--strong); }
+.field optgroup { background: var(--rose-deep-2); color: var(--strong); }
 
 .field textarea { resize: vertical; min-height: 96px; }
 
@@ -1718,7 +1734,7 @@ h2 em {
 /* ---------- Rodapé ---------- */
 .footer {
   border-top: 1px solid var(--line);
-  background: #0f0c0d;
+  background: linear-gradient(180deg, var(--rose-deep-2), #6e2c3c);
 }
 
 .footer-grid {
