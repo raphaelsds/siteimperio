@@ -290,12 +290,19 @@
       return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
     };
 
+    const escapar = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const detalhe = (e) => (e.message ? `<br /><small>Detalhe para o suporte: ${e.status} · ${escapar(e.message)}</small>` : '');
+
     const mensagemErro = (e) => {
       if (e.status === 0) return 'Sem conexão com a internet. Confira o Wi-Fi ou os dados móveis e tente de novo.';
-      if (e.status === 401) return `A chave de acesso não funciona mais (pode ter vencido). Fale com o suporte: <a href="mailto:${SUPORTE}">${SUPORTE}</a>.`;
-      if (e.status === 403 || e.status === 404) return `Esta chave não tem permissão para alterar o site. Fale com o suporte: <a href="mailto:${SUPORTE}">${SUPORTE}</a>.`;
-      return `Não deu certo desta vez (${e.status || 'erro'}). Espere alguns segundos e tente de novo.`;
+      if (e.status === 401) return `A chave de acesso não funciona mais (pode ter vencido). Fale com o suporte: <a href="mailto:${SUPORTE}">${SUPORTE}</a>.` + detalhe(e);
+      if (e.status === 403 || e.status === 404) return `Esta chave não tem permissão para alterar o site. Fale com o suporte: <a href="mailto:${SUPORTE}">${SUPORTE}</a>.` + detalhe(e);
+      return `Não deu certo desta vez (${e.status || 'erro'}). Espere alguns segundos e tente de novo.` + detalhe(e);
     };
+
+    // Confere se a chave pode ALTERAR o site: grava um pedacinho de teste solto
+    // (não entra em nenhuma versão do site e o GitHub descarta sozinho)
+    const testarEscrita = () => api('git/blobs', { method: 'POST', body: { content: 'teste do painel', encoding: 'utf-8' } });
 
     // Lê o promocao.json direto do GitHub (sempre a versão mais nova)
     const lerJsonGitHub = async () => {
@@ -416,16 +423,28 @@
       botao.disabled = true;
       chave = valor;
       mostrarStatus(status, 'andamento', 'Conferindo a chave…');
+      let etapa = 'ler';
       try {
         await lerJsonGitHub();
+        etapa = 'alterar';
+        await testarEscrita();
         localStorage.setItem(CHAVE_LS, chave);
         esconderStatus(status);
         abrirPromo();
       } catch (e) {
         chave = '';
-        mostrarStatus(status, 'erro', e.status === 401 || e.status === 403 || e.status === 404
-          ? 'Essa chave não funcionou. Confira se copiou ela inteira.'
-          : mensagemErro(e));
+        let msg;
+        if (e.status === 401) {
+          msg = 'Essa chave não funcionou. Confira se copiou ela inteira.' + detalhe(e);
+        } else if (etapa === 'alterar' && (e.status === 403 || e.status === 404)) {
+          msg = 'Essa chave abre o site, mas não tem permissão para alterar. No GitHub, a chave precisa ter ' +
+            '<b>Only select repositories → siteimperio</b> e <b>Contents: Read and write</b>.' + detalhe(e);
+        } else if (e.status === 403 || e.status === 404) {
+          msg = 'Essa chave não tem acesso ao site. Confira se escolheu o repositório <b>siteimperio</b>.' + detalhe(e);
+        } else {
+          msg = mensagemErro(e);
+        }
+        mostrarStatus(status, 'erro', msg);
       } finally {
         botao.disabled = false;
       }
